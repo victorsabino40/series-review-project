@@ -1,0 +1,32 @@
+services:
+  series-service:
+    build: ./series-service
+    ports:
+      - "3001:3001"
+    networks:
+      - proxy-net
+
+  review-service:
+    build: ./review-service
+    depends_on:
+      - series-service
+    ports:
+      - "3002:3002"
+    networks:
+      - proxy-net
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - series-service
+      - review-service
+    networks:
+      - proxy-net
+
+networks:
+  proxy-net:
+    driver: bridge

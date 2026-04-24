@@ -1,0 +1,4 @@
+node_modules/
+series-service/node_modules/
+review-service/node_modules/
+.env
